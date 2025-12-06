@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transporte RM - Líder en Soluciones de Movilidad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --text: #334155;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body > * {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .top-banner {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 100%;
+            height: 8px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1001;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(30,64,175,0.95), rgba(14,165,233,0.95)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23334155" width="1200" height="600"/><path fill="%231e40af" opacity="0.1" d="M0 300L50 283.3C100 266.7 200 233.3 300 233.3C400 233.3 500 266.7 600 283.3C700 300 800 300 900 283.3C1000 266.7 1100 233.3 1150 216.7L1200 200V600H1150C1100 600 1000 600 900 600C800 600 700 600 600 600C500 600 400 600 300 600C200 600 100 600 50 600H0V300Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 188px 2rem 100px;
+            text-align: center;
+            margin: 0 !important;
+            width: 100vw !important;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d97706;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(245,158,11,0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light);
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            border-top: 4px solid var(--secondary);
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-content {
+            padding: 2rem;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, var(--light), white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .value-card:hover {
+            border-color: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-form {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 3rem;
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: 3px solid var(--accent);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1rem;
+            color: white;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 3rem auto 0;
+        }
+
+        .stat-item {
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.7;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .tracking-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .tracking-input {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .tracking-input input {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--secondary);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding-top: 168px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .bg-light {
+            background: var(--light);
+        }
+		
+		.chatbot-button {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    transition: all 0.3s;
+}
+
+.chatbot-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.chatbot-button.hidden {
+    display: none;
+}
+
+.chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 380px;
+    height: 550px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    z-index: 1500;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+}
+
+.chatbot-container.active {
+    display: flex;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chatbot-header-content {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.chatbot-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.chatbot-header-text h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.chatbot-header-text p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.chatbot-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.chatbot-close:hover {
+    transform: rotate(90deg);
+}
+
+.chatbot-messages {
+    flex: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chatbot-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chatbot-messages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb {
+    background: var(--secondary);
+    border-radius: 3px;
+}
+
+.message {
+    display: flex;
+    gap: 0.8rem;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.user {
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.message.bot .message-avatar {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+}
+
+.message.user .message-avatar {
+    background: var(--accent);
+    color: white;
+}
+
+.message-content {
+    max-width: 70%;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.message.bot .message-content {
+    background: white;
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+}
+
+.message.user .message-content {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.quick-reply-btn {
+    background: white;
+    border: 2px solid var(--secondary);
+    color: var(--secondary);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.quick-reply-btn:hover {
+    background: var(--secondary);
+    color: white;
+}
+
+.chatbot-input-container {
+    padding: 1rem;
+    background: white;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 0.8rem;
+}
+
+.chatbot-input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 24px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.chatbot-input:focus {
+    border-color: var(--secondary);
+}
+
+.chatbot-send {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    transition: all 0.3s;
+}
+
+.chatbot-send:hover {
+    transform: scale(1.1);
+}
+
+.chatbot-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.8rem 1rem;
+    background: white;
+    border-radius: 12px;
+    width: fit-content;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--secondary);
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 768px) {
+    .chatbot-container {
+        width: 100%;
+        height: 100%;
+        bottom: 0;
+        right: 0;
+        border-radius: 0;
+    }
+
+    .chatbot-button {
+        bottom: 20px;
+        right: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="top-banner"></div>
+	
+	<button class="chatbot-button" id="chatbotButton" onclick="toggleChatbot()">💬</button>
+
+<div class="chatbot-container" id="chatbotContainer">
+    <div class="chatbot-header">
+        <div class="chatbot-header-content">
+            <div class="chatbot-avatar">🤖</div>
+            <div class="chatbot-header-text">
+                <h3>Asistente RM</h3>
+                <p>En línea</p>
+            </div>
+        </div>
+        <button class="chatbot-close" onclick="toggleChatbot()">×</button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+        <div class="message bot">
+            <div class="message-avatar">🤖</div>
+            <div class="message-content">
+                ¡Hola! Soy el asistente virtual de Transporte RM. ¿En qué puedo ayudarte hoy?
+                <div class="quick-replies">
+                    <button class="quick-reply-btn" onclick="handleQuickReply('horarios')">📅 Horarios</button>
+                    <button class="quick-reply-btn" onclick="handleQuickReply('tarifas')">💵 Tarifas</button>
+                    <button class="quick-reply-btn" onclick="handleQuickReply('rutas')">🗺️ Rutas</button>
+                    <button class="quick-reply-btn" onclick="handleQuickReply('reservar')">🎫 Reservar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="chatbot-input-container">
+        <input type="text" class="chatbot-input" id="chatbotInput" placeholder="Escribe tu mensaje..." onkeypress="handleKeyPress(event)">
+        <button class="chatbot-send" id="chatbotSend" onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">🚌</div>
+                <span>Transporte RM</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#reservar">Reservar</a></li>
+                <li><a href="#rastreo">Rastreo</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Transporte RM</h1>
+        <p>Líder Nacional en Soluciones de Movilidad de Pasajeros y Carga</p>
+        <p>Seguridad • Puntualidad • Confort • Innovación</p>
+        <div class="cta-buttons">
+            <a href="#reservar" class="btn btn-primary">Reservar Ahora</a>
+            <a href="#servicios" class="btn btn-secondary">Nuestros Servicios</a>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&h=400&fit=crop" alt="Transporte Interurbano" class="service-image">
+                <div class="service-content">
+                    <h3><span style="font-size: 1.8rem;">🚍</span> Transporte Interurbano</h3>
+                    <p>Rutas fijas y horarios programados entre ciudades y provincias. Viaja con comodidad y seguridad a cualquier destino del país.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                        <li>Asientos reclinables</li>
+                        <li>Aire acondicionado</li>
+                        <li>WiFi a bordo</li>
+                        <li>Entretenimiento</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&h=400&fit=crop" alt="Transporte Urbano" class="service-image">
+                <div class="service-content">
+                    <h3><span style="font-size: 1.8rem;">🏙️</span> Transporte Urbano</h3>
+                    <p>Servicio dentro de las principales ciudades, conectando zonas clave con frecuencia y puntualidad garantizada.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                        <li>Rutas estratégicas</li>
+                        <li>Horarios frecuentes</li>
+                        <li>Unidades modernas</li>
+                        <li>Tarifas accesibles</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=800&h=400&fit=crop" alt="Carga y Logística" class="service-image">
+                <div class="service-content">
+                    <h3><span style="font-size: 1.8rem;">📦</span> Carga y Logística</h3>
+                    <p>Traslado de mercancías con monitoreo en tiempo real y servicio puerta a puerta. Soluciones integrales para tu negocio.</p>
+                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                        <li>Rastreo GPS</li>
+                        <li>Seguro de carga</li>
+                        <li>Entrega certificada</li>
+                        <li>Almacenamiento temporal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-section">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Números que Respaldan Nuestra Excelencia</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Años de Experiencia</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500K+</div>
+                <div class="stat-label">Pasajeros Anuales</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Rutas Activas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Satisfacción del Cliente</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="nosotros" class="bg-light">
+        <h2 class="section-title">Nuestra Identidad</h2>
+        <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <div style="margin-bottom: 3rem;">
+                <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 1rem;">Misión</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Ofrecer servicios de transporte terrestre de pasajeros y carga con puntualidad, seguridad y confort. 
+                    Brindar soluciones logísticas eficientes integrando tecnología y personal calificado.
+                </p>
+            </div>
+            <div>
+                <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 1rem;">Visión</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    Ser la empresa de transporte terrestre más reconocida y confiable del país, líder en innovación, 
+                    sostenibilidad y atención al cliente, expandiendo rutas y optimizando procesos.
+                </p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; color: var(--primary); font-size: 2rem; margin: 4rem 0 2rem;">Nuestros Valores</h3>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">🛡️</div>
+                <h3>Seguridad</h3>
+                <p>Protección de pasajeros, colaboradores y bienes en cada viaje.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">🤝</div>
+                <h3>Responsabilidad</h3>
+                <p>Cumplimiento de compromisos operativos, legales y sociales.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">⏰</div>
+                <h3>Puntualidad</h3>
+                <p>Asegurar la llegada oportuna a cada destino sin demoras.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">💎</div>
+                <h3>Integridad</h3>
+                <p>Actuar con transparencia, ética y honestidad en todo momento.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">⭐</div>
+                <h3>Calidad</h3>
+                <p>Mejora continua y satisfacción garantizada del cliente.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">💡</div>
+                <h3>Innovación</h3>
+                <p>Optimización constante de la gestión y experiencia del usuario.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-icon">👥</div>
+                <h3>Trabajo en Equipo</h3>
+                <p>Colaboración para lograr resultados excepcionales.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reservar">
+        <h2 class="section-title">Reserva tu Viaje</h2>
+        <div class="booking-form">
+            <h3 style="font-size: 1.8rem; margin-bottom: 2rem; text-align: center;">
+                Sistema de Reservas en Línea
+            </h3>
+            <form id="bookingForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tipo de Servicio</label>
+                        <select id="serviceType" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="pasajero">Transporte de Pasajeros</option>
+                            <option value="carga">Carga y Logística</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Origen</label>
+                        <input type="text" id="origin" placeholder="Ciudad de origen" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Destino</label>
+                        <input type="text" id="destination" placeholder="Ciudad de destino" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Viaje</label>
+                        <input type="date" id="travelDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="fullName" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" id="phone" placeholder="(809) 000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="email" placeholder="tu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Pasajeros/Paquetes</label>
+                        <input type="number" id="quantity" min="1" value="1" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.2rem;">
+                    Reservar Ahora
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section id="rastreo" class="bg-light">
+        <h2 class="section-title">Rastreo en Tiempo Real</h2>
+        <div class="tracking-box">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Rastrea tu Viaje o Carga</h3>
+            <p style="margin-bottom: 1rem;">Ingresa tu número de reserva o código de rastreo para conocer el estado actual.</p>
+            <div class="tracking-input">
+                <input type="text" id="trackingCode" placeholder="Ej: RM-2025-12345">
+                <button class="btn btn-primary" onclick="trackShipment()">Rastrear</button>
+            </div>
+            <div id="trackingResult" style="margin-top: 2rem; display: none;">
+                <div style="background: var(--light); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--secondary);">
+                    <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Estado de tu Servicio</h4>
+                    <p id="trackingStatus"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="section-title">Contacto y Atención al Cliente</h2>
+        <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+            Estamos disponibles 24/7 para atenderte. Contáctanos por tu canal preferido.
+        </p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="contact-icon">📞</div>
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Centro de Llamadas</h3>
+                <p style="font-size: 1.3rem; font-weight: bold; color: var(--secondary);">TRANSPORTE</p>
+                <p>(809-598-9424)</p>
+				<p>(809-639-0453)</p>
+                <p style="margin-top: 0.5rem; opacity: 0.8;">Disponible 24/7</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">💬</div>
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">WhatsApp Business</h3>
+                <p style="font-size: 1.3rem; font-weight: bold; color: var(--secondary);">+1 (809) 814-1152</p>
+                <p style="margin-top: 0.5rem;">Respuesta inmediata</p>
+                <button class="btn btn-primary" style="margin-top: 1rem;" onclick="openWhatsApp()">
+                    Chatear Ahora
+                </button>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Correo Electrónico</h3>
+                <p style="font-size: 1.1rem; color: var(--secondary);">info@transporterm.com</p>
+                <p style="margin-top: 0.5rem;">soporte@transporterm.com</p>
+                <p style="margin-top: 0.5rem; opacity: 0.8;">Respuesta en 24 hrs</p>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">🏢</div>
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Oficinas Principales</h3>
+                <p>Av. 7ma #18</p>
+				<p>Santo Domingo, Rep. Dom.</p>
+				<p style="margin-top: 0.5rem; opacity: 0.8;">Lun - Vie: 8AM - 6PM</p>
+                <p style="opacity: 0.8;">Sáb: 9AM - 2PM</p>
+			<a href="https://maps.app.goo.gl/PgQStikxGDvxrrHA8?g_st=ac" 
+                  target="_blank" 
+                  class="btn btn-primary" 
+                  style="margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem;">
+                 📍 Ver Ubicación
+            </a>    
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; text-align: center;">
+            <h3 style="color: var(--primary); margin-bottom: 1rem;">Síguenos en Redes Sociales</h3>
+            <div style="display: flex; justify-content: center; gap: 2rem; font-size: 2rem;">
+                <a href="#" style="color: var(--secondary); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">📘</a>
+                <a href="#" style="color: var(--secondary); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">📷</a>
+                <a href="#" style="color: var(--secondary); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">🐦</a>
+                <a href="#" style="color: var(--secondary); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">💼</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Transporte RM</h3>
+                <p style="opacity: 0.8; line-height: 1.8;">
+                    Líder nacional en soluciones de movilidad. Comprometidos con la seguridad, 
+                    puntualidad y excelencia en el servicio.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>Servicios</h3>
+                <ul>
+                    <li><a href="#servicios">Transporte Interurbano</a></li>
+                    <li><a href="#servicios">Transporte Urbano</a></li>
+                    <li><a href="#servicios">Carga y Logística</a></li>
+                    <li><a href="#reservar">Reservas en Línea</a></li>
+                    <li><a href="#rastreo">Rastreo GPS</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Empresa</h3>
+                <ul>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#" onclick="showModal('mision')">Misión y Visión</a></li>
+                    <li><a href="#" onclick="showModal('valores')">Valores</a></li>
+                    <li><a href="#" onclick="showModal('deberes')">Derechos y Deberes</a></li>
+                    <li><a href="#contacto">Trabaja con Nosotros</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#" onclick="showModal('terminos')">Términos y Condiciones</a></li>
+                    <li><a href="#" onclick="showModal('privacidad')">Política de Privacidad</a></li>
+                    <li><a href="#" onclick="showModal('cookies')">Política de Cookies</a></li>
+                    <li><a href="#" onclick="showModal('seguro')">Seguro de Pasajeros</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Transporte RM. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modalBody');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = {
+                serviceType: document.getElementById('serviceType').value,
+                origin: document.getElementById('origin').value,
+                destination: document.getElementById('destination').value,
+                travelDate: document.getElementById('travelDate').value,
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                quantity: document.getElementById('quantity').value
+            };
+
+            const confirmationCode = 'RM-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 100000);
+            
+            alert(`¡Reserva exitosa! 🎉\n\nCódigo de confirmación: ${confirmationCode}\n\nHemos enviado los detalles a tu correo electrónico.\n\nGracias por elegir Transporte RM.`);
+            
+            e.target.reset();
+        });
+
+        function trackShipment() {
+            const code = document.getElementById('trackingCode').value;
+            const result = document.getElementById('trackingResult');
+            const status = document.getElementById('trackingStatus');
+
+            if (!code) {
+                alert('Por favor ingresa un código de rastreo');
+                return;
+            }
+
+            const statuses = [
+                'En ruta - Salida confirmada desde origen',
+                'En tránsito - A tiempo según horario',
+                'Próximo a llegar - 30 minutos para destino',
+                'Llegada completada - Servicio finalizado'
+            ];
+
+            const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+            
+            status.innerHTML = `
+                <strong>Código:</strong> ${code}<br>
+                <strong>Estado:</strong> ${randomStatus}<br>
+                <strong>Última actualización:</strong> ${new Date().toLocaleString('es-DO')}<br>
+                <strong>Ubicación GPS:</strong> Disponible en app móvil
+            `;
+
+            result.style.display = 'block';
+        }
+
+        function openWhatsApp() {
+            window.open('https://wa.me/18095550123?text=Hola%2C%20necesito%20información%20sobre%20Transporte%20RM', '_blank');
+        }
+
+        function showModal(type) {
+            const content = {
+                'mision': `
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Misión y Visión</h2>
+                    <h3 style="color: var(--secondary); margin: 1.5rem 0 0.5rem;">Misión</h3>
+                    <p style="line-height: 1.8;">Ofrecer servicios de transporte terrestre de pasajeros y carga con puntualidad, seguridad y confort. Brindar soluciones logísticas eficientes integrando tecnología y personal calificado.</p>
+                    <h3 style="color: var(--secondary); margin: 1.5rem 0 0.5rem;">Visión</h3>
+                    <p style="line-height: 1.8;">Ser la empresa de transporte terrestre más reconocida y confiable del país, líder en innovación, sostenibilidad y atención al cliente, expandiendo rutas y optimizando procesos.</p>
+                `,
+                'valores': `
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Nuestros Valores Fundamentales</h2>
+                    <div style="line-height: 1.8;">
+                        <h3 style="color: var(--secondary); margin-top: 1rem;">🛡️ Seguridad</h3>
+                        <p>Protección de pasajeros, colaboradores y bienes en cada operación.</p>
+                        
+                        <h3 style="color: var(--secondary); margin-top: 1rem;">🤝 Responsabilidad</h3>
+                        <p>Cumplimiento de compromisos operativos, legales y sociales.</p>
+                        
+                        <h3 style="color: var(--secondary); margin-top: 1rem;">⏰ Puntualidad</h3>
+                        <p>Asegurar la llegada oportuna a cada destino.</p>
+                        
+                        <h3 style="color: var(--secondary); margin-top: 1rem;">💎 Integridad</h3>
+                        <p>Actuar con transparencia, ética y honestidad.</p>
+                        
+                        <h3 style="color: var(--secondary); margin-top: 1rem;">⭐ Calidad</h3>
+                        <p>Mejora continua y satisfacción del cliente.</p>
+                        
+                        <h3 style="color: var(--secondary); margin-top: 1rem;">💡 Innovación</h3>
+                        <p>Optimización de la gestión y experiencia del usuario.</p>
+                        
+                        <h3 style="color: var(--secondary); margin-top: 1rem;">👥 Trabajo en Equipo</h3>
+                        <p>Colaboración para resultados excepcionales.</p>
+                    </div>
+                `,
+                'deberes': `
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Derechos y Deberes</h2>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1.5rem;">Deberes de la Empresa</h3>
+                    <ul style="line-height: 1.8; margin-left: 1.5rem;">
+                        <li>Garantizar seguridad, comodidad y calidad del servicio</li>
+                        <li>Mantener unidades en óptimas condiciones técnicas y de higiene</li>
+                        <li>Respetar horarios y tarifas oficiales</li>
+                        <li>Proporcionar información clara y veraz</li>
+                        <li>Capacitar al personal para atención profesional</li>
+                        <li>Proteger datos personales de los usuarios</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1.5rem;">Derechos de la Empresa</h3>
+                    <ul style="line-height: 1.8; margin-left: 1.5rem;">
+                        <li>Percibir el pago correspondiente por los servicios</li>
+                        <li>Exigir el cumplimiento de las normas de uso</li>
+                        <li>Tomar medidas de seguridad ante riesgos</li>
+                        <li>Ser respetados y valorados por clientes</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1.5rem;">Deberes del Usuario</h3>
+                    <ul style="line-height: 1.8; margin-left: 1.5rem;">
+                        <li>Cumplir con las normas de la empresa</li>
+                        <li>Pagar puntualmente el servicio contratado</li>
+                        <li>Respetar al personal y demás pasajeros</li>
+                        <li>No causar daños a las unidades</li>
+                        <li>Notificar incidentes o irregularidades</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1.5rem;">Derechos del Usuario</h3>
+                    <ul style="line-height: 1.8; margin-left: 1.5rem;">
+                        <li>Recibir un servicio seguro, puntual y de calidad</li>
+                        <li>Ser informado sobre rutas, horarios y tarifas</li>
+                        <li>Obtener atención adecuada ante quejas o pérdidas</li>
+                        <li>Contar con seguro de pasajero o carga</li>
+                        <li>Ser tratado con respeto y cortesía</li>
+                    </ul>
+                `,
+                'terminos': `
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Términos y Condiciones</h2>
+                    <p style="line-height: 1.8;">Al utilizar los servicios de Transporte RM, usted acepta los siguientes términos:</p>
+                    <ul style="line-height: 1.8; margin: 1rem 0 1rem 1.5rem;">
+                        <li>Los boletos son personales e intransferibles</li>
+                        <li>Se requiere presentar identificación válida</li>
+                        <li>Llegue 30 minutos antes de la salida programada</li>
+                        <li>Equipaje limitado según normativa vigente</li>
+                        <li>Prohibido transportar sustancias peligrosas</li>
+                        <li>Cancelaciones con 24 hrs de anticipación</li>
+                        <li>Respetar las indicaciones del personal</li>
+                        <li>Mantener el orden y limpieza en las unidades</li>
+                    </ul>
+                    <p style="line-height: 1.8;">Para más información, contacte a nuestro centro de atención al cliente.</p>
+                `,
+                'privacidad': `
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Política de Privacidad</h2>
+                    <p style="line-height: 1.8;">Transporte RM se compromete a proteger su información personal:</p>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1rem;">Recopilación de Datos</h3>
+                    <p style="line-height: 1.8;">Recopilamos nombre, contacto, documento de identidad y datos de pago necesarios para el servicio.</p>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1rem;">Uso de la Información</h3>
+                    <p style="line-height: 1.8;">Sus datos se utilizan exclusivamente para procesar reservas, mejorar servicios y comunicaciones relevantes.</p>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1rem;">Seguridad</h3>
+                    <p style="line-height: 1.8;">Implementamos medidas de seguridad avanzadas para proteger su información contra accesos no autorizados.</p>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1rem;">Sus Derechos</h3>
+                    <p style="line-height: 1.8;">Puede solicitar acceso, corrección o eliminación de sus datos personales en cualquier momento.</p>
+                `,
+                'cookies': `
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Política de Cookies</h2>
+                    <p style="line-height: 1.8;">Utilizamos cookies para mejorar su experiencia en nuestro sitio web.</p>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1rem;">¿Qué son las cookies?</h3>
+                    <p style="line-height: 1.8;">Pequeños archivos de texto que se almacenan en su dispositivo para recordar preferencias y mejorar la funcionalidad.</p>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1rem;">Tipos de cookies que usamos</h3>
+                    <ul style="line-height: 1.8; margin-left: 1.5rem;">
+                        <li><strong>Esenciales:</strong> Necesarias para el funcionamiento del sitio</li>
+                        <li><strong>Funcionales:</strong> Recuerdan sus preferencias</li>
+                        <li><strong>Analíticas:</strong> Nos ayudan a mejorar el servicio</li>
+                    </ul>
+                    
+                    <p style="line-height: 1.8; margin-top: 1rem;">Puede configurar su navegador para rechazar cookies, aunque esto puede afectar la funcionalidad del sitio.</p>
+                `,
+                'seguro': `
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Seguro de Pasajeros y Carga</h2>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1rem;">Cobertura de Pasajeros</h3>
+                    <p style="line-height: 1.8;">Todos nuestros pasajeros están protegidos con seguro de viaje que incluye:</p>
+                    <ul style="line-height: 1.8; margin-left: 1.5rem;">
+                        <li>Cobertura por accidentes durante el trayecto</li>
+                        <li>Asistencia médica de emergencia</li>
+                        <li>Indemnización según normativa vigente</li>
+                        <li>Protección de equipaje personal</li>
+                    </ul>
+                    
+                    <h3 style="color: var(--secondary); margin-top: 1rem;">Cobertura de Carga</h3>
+                    <p style="line-height: 1.8;">Para servicios de logística ofrecemos:</p>
+                    <ul style="line-height: 1.8; margin-left: 1.5rem;">
+                        <li>Seguro contra pérdida o daños</li>
+                        <li>Cobertura durante todo el trayecto</li>
+                        <li>Opciones de seguro adicional para carga de alto valor</li>
+                        <li>Proceso ágil de reclamaciones</li>
+                    </ul>
+                    
+                    <p style="line-height: 1.8; margin-top: 1rem;">Para más detalles sobre coberturas y proceso de reclamación, contacte a nuestro departamento de servicio al cliente.</p>
+                `
+            };
+
+            modalBody.innerHTML = content[type] || '<p>Contenido no disponible</p>';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        const dateInput = document.getElementById('travelDate');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .value-card, .contact-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+		
+		const chatbotButton = document.getElementById('chatbotButton');
+const chatbotContainer = document.getElementById('chatbotContainer');
+const chatbotMessages = document.getElementById('chatbotMessages');
+const chatbotInput = document.getElementById('chatbotInput');
+const chatbotSend = document.getElementById('chatbotSend');
+
+const knowledgeBase = {
+    horarios: {
+        keywords: ['horario', 'hora', 'sale', 'cuando', 'tiempo', 'horarios', 'frecuencia'],
+        response: '🕐 Nuestros horarios varían según la ruta:\n\n• Rutas urbanas: cada 15-20 minutos\n• Rutas interurbanas: consultar horario específico\n• Servicio de carga: 24/7\n\n¿Necesitas información sobre alguna ruta en particular?'
+    },
+    tarifas: {
+        keywords: ['tarifa', 'precio', 'costo', 'cuesta', 'vale', 'cuanto', 'pagar', 'tarifas'],
+        response: '💵 Nuestras tarifas son competitivas:\n\n• Transporte urbano: desde RD$50\n• Transporte interurbano: varía según distancia\n• Carga y logística: cotización personalizada\n\n¿Te gustaría una cotización específica?'
+    },
+    rutas: {
+        keywords: ['ruta', 'destino', 'donde', 'ir', 'viaje', 'viaja', 'rutas', 'destinos'],
+        response: '🗺️ Contamos con más de 200 rutas activas:\n\n• Principales ciudades del país\n• Rutas urbanas estratégicas\n• Conexiones interurbanas\n• Servicio de carga nacional\n\n¿A qué destino deseas viajar?'
+    },
+    reservar: {
+        keywords: ['reservar', 'reserva', 'boleto', 'ticket', 'comprar', 'adquirir', 'reservación'],
+        response: '🎫 ¡Perfecto! Puedes reservar de 3 formas:\n\n1. En nuestra sección de reservas en línea\n2. Llamando al 1-809-TRANSPORTE\n3. En nuestras oficinas físicas\n\n¿Te gustaría que te redirija a la página de reservas?'
+    },
+    rastreo: {
+        keywords: ['rastrear', 'rastreo', 'ubicacion', 'donde esta', 'seguimiento', 'tracking'],
+        response: '📍 Sistema de rastreo en tiempo real:\n\n• Ingresa tu código de reserva\n• Consulta ubicación GPS\n• Recibe actualizaciones en tiempo real\n\n¿Tienes un código de rastreo que deseas consultar?'
+    },
+    contacto: {
+        keywords: ['contacto', 'telefono', 'correo', 'email', 'llamar', 'escribir', 'comunicar'],
+        response: '📞 Contáctanos:\n\n• Teléfono: 1-809-TRANSPORTE (24/7)\n• WhatsApp: +1 (809) 555-0123\n• Email: info@transporterm.com\n• Oficinas: Av. Principal #123, Santo Domingo\n\n¿En qué más puedo ayudarte?'
+    },
+    servicios: {
+        keywords: ['servicio', 'ofrecen', 'tienen', 'servicios', 'tipos'],
+        response: '🚌 Nuestros servicios incluyen:\n\n1. 🚌 Transporte Interurbano\n2. 🏙️ Transporte Urbano\n3. 📦 Carga y Logística\n\nTodos con la mejor tecnología, comodidad y seguridad. ¿Sobre cuál te gustaría saber más?'
+    },
+    seguridad: {
+        keywords: ['seguro', 'seguridad', 'proteccion', 'confiable', 'segura'],
+        response: '🛡️ Tu seguridad es nuestra prioridad:\n\n• Unidades con mantenimiento constante\n• Conductores certificados y capacitados\n• Seguro para todos los pasajeros y carga\n• Monitoreo GPS en tiempo real\n• Protocolos de seguridad estrictos\n\n¿Tienes alguna preocupación específica?'
+    },
+    equipaje: {
+        keywords: ['equipaje', 'maleta', 'bulto', 'llevar', 'carga personal'],
+        response: '🧳 Política de equipaje:\n\n• Equipaje de mano: hasta 10kg gratis\n• Equipaje de bodega: hasta 25kg\n• Exceso de equipaje: cargo adicional\n• Artículos prohibidos: sustancias peligrosas\n\n¿Necesitas más detalles sobre el equipaje?'
+    },
+    covid: {
+        keywords: ['covid', 'coronavirus', 'pandemia', 'protocolos', 'medidas sanitarias'],
+        response: '😷 Medidas de bioseguridad:\n\n• Desinfección constante de unidades\n• Uso obligatorio de mascarillas\n• Gel antibacterial disponible\n• Ventilación adecuada\n• Distanciamiento cuando sea posible\n\nTu salud nos importa.'
+    },
+    cancelar: {
+        keywords: ['cancelar', 'cancelacion', 'devolver', 'reembolso', 'cambiar'],
+        response: '🔄 Política de cancelaciones:\n\n• Cancelación con 24hrs: reembolso del 100%\n• Cancelación con 12hrs: reembolso del 50%\n• Menos de 12hrs: sin reembolso\n• Cambios de fecha: sin cargo adicional (sujeto a disponibilidad)\n\n¿Necesitas cancelar o cambiar una reserva?'
+    }
+};
+
+function toggleChatbot() {
+    chatbotContainer.classList.toggle('active');
+    chatbotButton.classList.toggle('hidden');
+    
+    if (chatbotContainer.classList.contains('active')) {
+        chatbotInput.focus();
+    }
+}
+
+function addMessage(message, isUser = false) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+    
+    const avatar = document.createElement('div');
+    avatar.className = 'message-avatar';
+    avatar.textContent = isUser ? '👤' : '🤖';
+    
+    const content = document.createElement('div');
+    content.className = 'message-content';
+    content.innerHTML = message.replace(/\n/g, '<br>');
+    
+    messageDiv.appendChild(avatar);
+    messageDiv.appendChild(content);
+    
+    chatbotMessages.appendChild(messageDiv);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function showTyping() {
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'message bot';
+    typingDiv.id = 'typing-indicator';
+    
+    const avatar = document.createElement('div');
+    avatar.className = 'message-avatar';
+    avatar.textContent = '🤖';
+    
+    const typing = document.createElement('div');
+    typing.className = 'typing-indicator';
+    typing.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+    
+    typingDiv.appendChild(avatar);
+    typingDiv.appendChild(typing);
+    
+    chatbotMessages.appendChild(typingDiv);
+    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function hideTyping() {
+    const typingIndicator = document.getElementById('typing-indicator');
+    if (typingIndicator) {
+        typingIndicator.remove();
+    }
+}
+
+function processMessage(userMessage) {
+    const messageLower = userMessage.toLowerCase();
+    
+    for (const [key, data] of Object.entries(knowledgeBase)) {
+        for (const keyword of data.keywords) {
+            if (messageLower.includes(keyword)) {
+                return data.response;
+            }
+        }
+    }
+    
+    if (messageLower.match(/\b(hola|buenos|buenas|saludos|hey|hi)\b/)) {
+        return '👋 ¡Hola! Bienvenido a Transporte RM. Estoy aquí para ayudarte con:\n\n📅 Horarios\n💵 Tarifas\n🗺️ Rutas\n🎫 Reservas\n📍 Rastreo\n📞 Contacto\n\n¿En qué puedo asistirte?';
+    }
+    
+    if (messageLower.match(/\b(adios|chao|hasta luego|bye|gracias)\b/)) {
+        return '👋 ¡Gracias por contactar a Transporte RM! Ha sido un placer ayudarte. Estamos disponibles 24/7 cuando nos necesites. ¡Buen viaje! 🚌';
+    }
+    
+    return '🤔 Entiendo tu consulta. Para ayudarte mejor, puedo darte información sobre:\n\n• Horarios y frecuencias\n• Tarifas y precios\n• Rutas y destinos\n• Reservas y boletos\n• Rastreo de viajes\n• Contacto y atención\n\n¿Sobre cuál tema te gustaría saber más?';
+}
+
+function sendMessage() {
+    const message = chatbotInput.value.trim();
+    
+    if (message === '') return;
+    
+    addMessage(message, true);
+    chatbotInput.value = '';
+    
+    showTyping();
+    
+    setTimeout(() => {
+        hideTyping();
+        const response = processMessage(message);
+        addMessage(response);
+    }, 1000 + Math.random() * 1000);
+}
+
+function handleQuickReply(type) {
+    const quickReplies = {
+        'horarios': '¿Cuáles son los horarios?',
+        'tarifas': '¿Cuánto cuestan los boletos?',
+        'rutas': '¿Qué rutas tienen disponibles?',
+        'reservar': 'Quiero hacer una reserva'
+    };
+    
+    chatbotInput.value = quickReplies[type] || '';
+    sendMessage();
+}
+
+function handleKeyPress(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+chatbotSend.addEventListener('click', sendMessage);
+chatbotInput.addEventListener('keypress', handleKeyPress);
+		
+    </script>
+</body>
+</html>
